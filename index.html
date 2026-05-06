@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SecureVPN</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Фоновые эффекты -->
+        <div class="bg-effects">
+            <div class="bg-gradient"></div>
+            <div class="bg-grid"></div>
+            <div class="bg-particles" id="bgParticles"></div>
+        </div>
+
+        <!-- Главный экран -->
+        <section class="screen active" id="screenMain">
+            <div class="screen-content">
+                <!-- Шапка -->
+                <header class="app-header">
+                    <div class="logo">
+                        <span class="logo-icon">◈</span>
+                        <span class="logo-text">SecureVPN</span>
+                    </div>
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Защищено</span>
+                    </div>
+                </header>
+
+                <!-- Анимация планеты -->
+                <div class="planet-section">
+                    <canvas id="planetCanvas" class="planet-canvas"></canvas>
+                    <div class="planet-glow"></div>
+                    <div class="planet-rings">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                    </div>
+                </div>
+
+                <!-- Активный тариф -->
+                <div class="active-plan-card" id="activePlanCard">
+                    <div class="plan-glow"></div>
+                    <div class="plan-content">
+                        <div class="plan-badge">
+                            <span class="badge-icon">⚡</span>
+                            <span class="badge-text">Активный тариф</span>
+                        </div>
+                        <h2 class="plan-name" id="activePlanName">Premium Shield</h2>
+                        <p class="plan-desc" id="activePlanDesc">Максимальная защита и скорость</p>
+                        <div class="plan-stats">
+                            <div class="stat">
+                                <span class="stat-value">∞</span>
+                                <span class="stat-label">Трафик</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">10G</span>
+                                <span class="stat-label">Скорость</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">50+</span>
+                                <span class="stat-label">Стран</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопка копирования подписки -->
+                <div class="subscription-section">
+                    <div class="subscription-card">
+                        <div class="sub-icon">🔐</div>
+                        <div class="sub-text">
+                            <span class="sub-label">Ваша подписка</span>
+                            <span class="sub-status" id="subStatus">Активна до 15.06.2026</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-copy" id="btnCopySub" onclick="copySubscription()">
+                        <span class="btn-glow"></span>
+                        <span class="btn-content">
+                            <span class="btn-icon">📋</span>
+                            <span class="btn-text">Скопировать подписку</span>
+                        </span>
+                        <div class="btn-particles" id="copyParticles"></div>
+                    </button>
+                </div>
+
+                <!-- Навигация -->
+                <div class="main-nav">
+                    <button class="nav-card" onclick="showScreen('plans')">
+                        <div class="nav-icon">💎</div>
+                        <span class="nav-label">Тарифы</span>
+                        <div class="nav-arrow">→</div>
+                    </button>
+                    <button class="nav-card" onclick="showScreen('subscription')">
+                        <div class="nav-icon">🔗</div>
+                        <span class="nav-label">Моя подписка</span>
+                        <div class="nav-arrow">→</div>
+                    </button>
+                    <button class="nav-card" onclick="showScreen('instructions')">
+                        <div class="nav-icon">📖</div>
+                        <span class="nav-label">Инструкция</span>
+                        <div class="nav-arrow">→</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран тарифов -->
+        <section class="screen" id="screenPlans">
+            <div class="screen-content">
+                <header class="screen-header">
+                    <button class="btn-back" onclick="showScreen('main')">←</button>
+                    <h1 class="screen-title">Тарифы</h1>
+                    <div class="header-spacer"></div>
+                </header>
+
+                <div class="plans-container">
+                    <div class="plans-scroll" id="plansScroll">
+                        <!-- Тариф: Базовый -->
+                        <div class="plan-card" data-plan="basic">
+                            <div class="plan-card-glow"></div>
+                            <div class="plan-card-content">
+                                <div class="plan-card-icon">🛡️</div>
+                                <h3 class="plan-card-name">Basic Guard</h3>
+                                <p class="plan-card-price">299 ₽<span>/мес</span></p>
+                                <ul class="plan-features">
+                                    <li>✓ 100 ГБ трафика</li>
+                                    <li>✓ До 100 Мбит/с</li>
+                                    <li>✓ 10 стран</li>
+                                    <li>✓ 1 устройство</li>
+                                </ul>
+                                <button class="btn btn-plan" onclick="selectPlan('basic')">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Тариф: Премиум -->
+                        <div class="plan-card plan-card-popular" data-plan="premium">
+                            <div class="plan-card-glow"></div>
+                            <div class="popular-badge">Популярный</div>
+                            <div class="plan-card-content">
+                                <div class="plan-card-icon">⚡</div>
+                                <h3 class="plan-card-name">Premium Shield</h3>
+                                <p class="plan-card-price">599 ₽<span>/мес</span></p>
+                                <ul class="plan-features">
+                                    <li>✓ Безлимитный трафик</li>
+                                    <li>✓ До 1 Гбит/с</li>
+                                    <li>✓ 30+ стран</li>
+                                    <li>✓ 5 устройств</li>
+                                    <li>✓ Приоритетная поддержка</li>
+                                </ul>
+                                <button class="btn btn-plan btn-plan-primary" onclick="selectPlan('premium')">Выбрать</button>
+                            </div>
+                        </div>
+
+                        <!-- Тариф: Ультра -->
+                        <div class="plan-card" data-plan="ultra">
+                            <div class="plan-card-glow"></div>
+                            <div class="plan-card-content">
+                                <div class="plan-card-icon">👑</div>
+                                <h3 class="plan-card-name">Ultra Armor</h3>
+                                <p class="plan-card-price">999 ₽<span>/мес</span></p>
+                                <ul class="plan-features">
+                                    <li>✓ Безлимитный трафик</li>
+                                    <li>✓ До 10 Гбит/с</li>
+                                    <li>✓ 50+ стран</li>
+                                    <li>✓ Безлимит устройств</li>
+                                    <li>✓ VIP поддержка 24/7</li>
+                                    <li>✓ Выделенный IP</li>
+                                </ul>
+                                <button class="btn btn-plan" onclick="selectPlan('ultra')">Выбрать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plans-dots" id="plansDots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран подписки -->
+        <section class="screen" id="screenSubscription">
+            <div class="screen-content">
+                <header class="screen-header">
+                    <button class="btn-back" onclick="showScreen('main')">←</button>
+                    <h1 class="screen-title">Моя подписка</h1>
+                    <div class="header-spacer"></div>
+                </header>
+
+                <div class="sub-detail-card">
+                    <div class="sub-detail-glow"></div>
+                    <div class="sub-detail-content">
+                        <div class="sub-detail-icon">🔗</div>
+                        <h3 class="sub-detail-title">Ссылка на подписку</h3>
+                        <p class="sub-detail-desc">Вставьте эту ссылку в приложение маршрутизатора или VPN-клиент</p>
+                        
+                        <div class="sub-link-container">
+                            <div class="sub-link-box" id="subLinkBox">
+                                <code class="sub-link" id="subLink">https://api.securevpn.app/sub/vless/abc123xyz@premium.server.com:443?encryption=none&security=tls&type=ws&host=premium.server.com&path=/vpn#SecureVPN-Premium</code>
+                            </div>
+                            <button class="btn btn-copy-link" id="btnCopyLink" onclick="copySubscription()">
+                                <span class="btn-link-glow"></span>
+                                <span class="btn-link-content">
+                                    <span>📋</span>
+                                    <span>Скопировать</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-info-section">
+                    <h3 class="section-title">Детали подписки</h3>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span class="info-label">Тариф</span>
+                            <span class="info-value" id="infoPlan">Premium Shield</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Активна до</span>
+                            <span class="info-value" id="infoExpires">15.06.2026</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Протокол</span>
+                            <span class="info-value">VLESS</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Шифрование</span>
+                            <span class="info-value">TLS 1.3</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Сервер</span>
+                            <span class="info-value">premium.server.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-open-router" onclick="openRouterInstructions()">
+                    <span class="btn-router-glow"></span>
+                    <span class="btn-router-content">
+                        <span>🌐</span>
+                        <span>Открыть инструкцию для маршрутизатора</span>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Экран инструкций -->
+        <section class="screen" id="screenInstructions">
+            <div class="screen-content">
+                <header class="screen-header">
+                    <button class="btn-back" onclick="showScreen('main')">←</button>
+                    <h1 class="screen-title">Инструкция</h1>
+                    <div class="header-spacer"></div>
+                </header>
+
+                <div class="instructions-container">
+                    <div class="instruction-card">
+                        <div class="step-number">01</div>
+                        <div class="step-content">
+                            <h3>Скопируйте подписку</h3>
+                            <p>Нажмите кнопку «Скопировать подписку» на главном экране или в разделе «Моя подписка»</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-card">
+                        <div class="step-number">02</div>
+                        <div class="step-content">
+                            <h3>Откройте приложение</h3>
+                            <p>Запустите приложение маршрутизатора или VPN-клиент на вашем устройстве</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-card">
+                        <div class="step-number">03</div>
+                        <div class="step-content">
+                            <h3>Вставьте ссылку</h3>
+                            <p>В разделе настроек найдите пункт «Импорт подписки» и вставьте скопированную ссылку</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-card">
+                        <div class="step-number">04</div>
+                        <div class="step-content">
+                            <h3>Подключитесь</h3>
+                            <p>Сохраните настройки и нажмите кнопку подключения. Готово!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="apps-section">
+                    <h3 class="section-title">Рекомендуемые приложения</h3>
+                    <div class="apps-grid">
+                        <div class="app-item">
+                            <div class="app-icon">📱</div>
+                            <span class="app-name">V2RayNG</span>
+                            <span class="app-platform">Android</span>
+                        </div>
+                        <div class="app-item">
+                            <div class="app-icon">🍎</div>
+                            <span class="app-name">Shadowrocket</span>
+                            <span class="app-platform">iOS</span>
+                        </div>
+                        <div class="app-item">
+                            <div class="app-icon">💻</div>
+                            <span class="app-name">Nekoray</span>
+                            <span class="app-platform">Windows</span>
+                        </div>
+                        <div class="app-item">
+                            <div class="app-icon">🖥️</div>
+                            <span class="app-name">V2RayXS</span>
+                            <span class="app-platform">macOS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast уведомления -->
+        <div class="toast" id="toast">
+            <div class="toast-glow"></div>
+            <div class="toast-content">
+                <span class="toast-icon" id="toastIcon">✓</span>
+                <span class="toast-text" id="toastText">Скопировано!</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
